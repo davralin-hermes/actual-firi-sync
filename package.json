@@ -19,6 +19,6 @@
     "typescript": "7.1.2"
   },
   "engines": {
-    "node": "24.x"
+    "node": "26.x"
   }
 }
