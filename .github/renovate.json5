@@ -21,7 +21,30 @@
     automergeType: 'pr',
   },
 
+  customManagers: [
+    {
+      description: 'Keep package engine aligned with the container runtime',
+      customType: 'regex',
+      managerFilePatterns: ['/^package\\.json$/'],
+      matchStrings: ['"node": "(?<currentValue>\\d+)\\.x"'],
+      datasourceTemplate: 'docker',
+      depNameTemplate: 'node',
+      versioningTemplate: 'docker',
+      autoReplaceStringTemplate: '"node": "{{newValue}}.x"',
+    },
+  ],
+
   packageRules: [
+    {
+      description: 'Update all Node runtime declarations in one reviewed PR',
+      matchDatasources: ['docker'],
+      matchDepNames: ['node'],
+      groupName: 'Node runtime',
+      commitMessagePrefix: 'feat(runtime): ',
+      commitMessageTopic: 'Node runtime',
+      commitMessageExtra: '( {{currentVersion}} → {{newVersion}} )',
+      automerge: false,
+    },
     {
       description: 'Auto-merge non-breaking updates',
       matchUpdateTypes: ['digest', 'pinDigest', 'patch', 'minor'],
