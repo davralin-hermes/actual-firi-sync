@@ -95,6 +95,13 @@
       allowedVersions: '/^24([.-]|$)/',
     },
     {
+      description: 'Keep package engines on the Node 24.x container runtime',
+      matchManagers: ['npm'],
+      matchDepTypes: ['engines'],
+      matchPackageNames: ['node'],
+      allowedVersions: '/^24([.-]|$)/',
+    },
+    {
       description: 'Keep Node types on 24.x',
       matchManagers: ['npm'],
       matchPackageNames: ['@types/node'],
